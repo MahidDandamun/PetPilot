@@ -8,7 +8,7 @@ interface HistoryState {
   error: string | null;
   
   // Actions
-  fetchHistory: () => Promise<void>;
+  fetchHistory: (days?: number) => Promise<void>;
   fetchStats: (days?: number) => Promise<void>;
 }
 
@@ -18,10 +18,10 @@ export const useHistoryStore = create<HistoryState>((set) => ({
   isLoading: false,
   error: null,
 
-  fetchHistory: async () => {
+  fetchHistory: async (days?: number) => {
     set({ isLoading: true, error: null });
     try {
-      const logs = await getFeedHistory(50, 0);
+      const logs = await getFeedHistory(100, 0, days);
       set({ feedLogs: logs, isLoading: false });
     } catch (err) {
       console.error('[HistoryStore] Error fetching feed history:', err);

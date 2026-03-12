@@ -3,7 +3,7 @@ import { View, Text, Pressable, StyleSheet, Platform } from 'react-native';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Home, Activity, Calendar, Settings, Plus } from 'lucide-react-native';
-import { radius, shadows, spacing } from '@/constants/Layout';
+import { shadows } from '@/constants/Layout';
 import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
 

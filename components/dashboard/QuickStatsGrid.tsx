@@ -4,11 +4,11 @@ import { radius, shadows, spacing } from '@/constants/Layout';
 import { Typography } from '@/constants/Typography';
 import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
-import { Droplets, Battery, Activity } from 'lucide-react-native';
+import { Droplets, Battery, Activity, Cookie, Utensils, Wifi } from 'lucide-react-native';
 
 export interface QuickStat {
   id: string;
-  icon: 'water' | 'battery' | 'activity';
+  icon: 'water' | 'battery' | 'activity' | 'food' | 'portions' | 'wifi';
   value: string;
   label: string;
   colorHex: string;
@@ -28,7 +28,10 @@ export function QuickStatsGrid({ stats }: QuickStatsGridProps) {
       case 'water': return <Droplets size={16} color={color} />;
       case 'battery': return <Battery size={16} color={color} />;
       case 'activity': return <Activity size={16} color={color} />;
-      default: return null;
+      case 'food': return <Cookie size={16} color={color} />;
+      case 'portions': return <Utensils size={16} color={color} />;
+      case 'wifi': return <Wifi size={16} color={color} />;
+      default: return <Activity size={16} color={color} />;
     }
   };
 

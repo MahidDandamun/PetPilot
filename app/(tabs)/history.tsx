@@ -16,15 +16,16 @@ export default function HistoryScreen() {
   const theme = Colors[(colorScheme ?? 'light') as 'light' | 'dark'];
   
   const [activeTab, setActiveTab] = useState<'logs' | 'charts'>('logs');
+  const [dateRange, setDateRange] = useState<7 | 30 | undefined>(7);
   const [isExporting, setIsExporting] = useState(false);
   
   const { feedLogs, stats, isLoading, error, fetchHistory, fetchStats } = useHistoryStore();
 
   useEffect(() => {
-    // Initial fetch
-    fetchHistory();
-    fetchStats(7);
-  }, [fetchHistory, fetchStats]);
+    // Re-fetch data whenever the date range changes
+    fetchHistory(dateRange);
+    fetchStats(dateRange ?? 365); // For all time, pass a large number or change fetchStats logic
+  }, [dateRange, fetchHistory, fetchStats]);
 
   const handleExport = async () => {
     setIsExporting(true);
@@ -36,8 +37,11 @@ export default function HistoryScreen() {
   const getChartData = (): ChartDataPoint[] => {
     if (!feedLogs || feedLogs.length === 0) return [];
     
-    // Group by day (last 7 days)
-    const last7Days = new Array(7).fill(0).map((_, i) => {
+    // Determine how many days to group by (max 30 to fit well)
+    const daysToGroup = dateRange || 30; // 30 is good for 'All Time' chart approximation without grouping months
+    
+    // Group by day (last N days)
+    const chartDays = new Array(daysToGroup).fill(0).map((_, i) => {
       const d = new Date();
       d.setDate(d.getDate() - i);
       return {
@@ -50,16 +54,24 @@ export default function HistoryScreen() {
       if (log.status !== 'success') return;
       const d = new Date(log.timestamp);
       const dateStr = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-      const dayData = last7Days.find(d => d.dateStr === dateStr);
+      const dayData = chartDays.find(d => d.dateStr === dateStr);
       if (dayData) {
         dayData.value += log.portionSize;
       }
     });
 
-    return last7Days.map(d => ({
-      label: d.dateStr.split(' ')[1] || d.dateStr, // just show day number to fit
-      value: d.value
-    }));
+    return chartDays.map((d, index) => {
+      // If 30 days, we might want to show fewer labels to prevent crowding
+      let label = d.dateStr.split(' ')[1] || d.dateStr;
+      if (daysToGroup > 7 && index % 3 !== 0 && index !== daysToGroup - 1) {
+         label = ''; // hide some labels for 30+ days
+      }
+
+      return {
+        label,
+        value: d.value
+      };
+    });
   };
 
   return (
@@ -118,6 +130,33 @@ export default function HistoryScreen() {
           </View>
         </View>
 
+        {/* Date Filters */}
+        <View style={styles.dateFiltersContainer}>
+          {(['7', '30', 'all'] as const).map(range => {
+            const label = range === 'all' ? 'All Time' : `${range} Days`;
+            const val = range === 'all' ? undefined : parseInt(range);
+            const isActive = dateRange === val;
+            
+            return (
+              <Pressable 
+                key={range}
+                style={[
+                  styles.dateFilterPill,
+                  isActive ? { backgroundColor: theme.primary + '26' } : { backgroundColor: theme.cardBackground },
+                ]}
+                onPress={() => setDateRange(val as 7 | 30 | undefined)}
+              >
+                <Text style={[
+                  Typography.bodySmall, 
+                  { color: isActive ? theme.primary : theme.textMuted, fontWeight: isActive ? '600' : '400' }
+                ]}>
+                  {label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
         {/* Content */}
         {isLoading ? (
           <ActivityIndicator size="large" color={theme.primary} style={styles.loader} />
@@ -133,7 +172,7 @@ export default function HistoryScreen() {
             {activeTab === 'logs' ? (
               <FeedTimeline feedLogs={feedLogs} />
             ) : (
-              <FeedChart data={getChartData()} />
+              <FeedChart data={getChartData()} days={dateRange} />
             )}
           </>
         )}
@@ -181,5 +220,16 @@ const styles = StyleSheet.create({
   },
   loader: {
     marginTop: 64,
+  },
+  dateFiltersContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 8,
+    marginBottom: 24,
+  },
+  dateFilterPill: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 9999,
   }
 });

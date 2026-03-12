@@ -50,7 +50,7 @@ export default function ConnectScreen() {
     return () => {
       stopScan();
     };
-  }, []);
+  }, [opacity1, opacity2, opacity3, scale1, scale2, scale3, startScan, stopScan]);
 
   useEffect(() => {
     if (availableDevices.length > 0 && step === 0) {

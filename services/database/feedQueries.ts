@@ -25,8 +25,20 @@ export async function insertFeedRecord(record: FeedRecord): Promise<void> {
   );
 }
 
-export async function getFeedHistory(limit: number = 50, offset: number = 0): Promise<FeedRecord[]> {
+export async function getFeedHistory(limit: number = 50, offset: number = 0, days?: number): Promise<FeedRecord[]> {
   const db = await getDB();
+  
+  if (days !== undefined) {
+    const cutoffTime = Date.now() - (days * 24 * 60 * 60 * 1000);
+    const rows = await db.getAllAsync<FeedRecord>(
+      'SELECT * FROM feeds WHERE timestamp >= ? ORDER BY timestamp DESC LIMIT ? OFFSET ?',
+      cutoffTime,
+      limit,
+      offset
+    );
+    return rows;
+  }
+  
   const rows = await db.getAllAsync<FeedRecord>(
     'SELECT * FROM feeds ORDER BY timestamp DESC LIMIT ? OFFSET ?',
     limit,

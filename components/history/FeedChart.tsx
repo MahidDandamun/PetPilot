@@ -11,9 +11,10 @@ export interface ChartDataPoint {
 
 interface FeedChartProps {
   data: ChartDataPoint[];
+  days?: 7 | 30 | undefined;
 }
 
-export const FeedChart: React.FC<FeedChartProps> = ({ data }) => {
+export const FeedChart: React.FC<FeedChartProps> = ({ data, days }) => {
   const colorScheme = useColorScheme();
   const theme = Colors[(colorScheme ?? 'light') as 'light' | 'dark'];
 
