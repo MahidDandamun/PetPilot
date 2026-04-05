@@ -2,18 +2,7 @@ import { IBleService, PetPilotDevice } from '@/services/ble/types';
 import { useDeviceStore } from '@/stores/useDeviceStore';
 import { useCallback, useEffect } from 'react';
 
-// IMPORTANT: Toggle this boolean to switch between the real BleManager and Mock logic.
-// Set to true when iterating on UI in Expo Go or iOS Simulator.
-// Set to false when compiling a native dev build to test real hardware.
-const USE_MOCK = false;
-
-let bleService: IBleService;
-
-if (USE_MOCK) {
-  bleService = require('@/services/ble/MockBleService').mockBleService;
-} else {
-  bleService = require('@/services/ble/BleService').bleService;
-}
+import { bleService } from '@/services/ble';
 
 export function useBLE() {
   const {

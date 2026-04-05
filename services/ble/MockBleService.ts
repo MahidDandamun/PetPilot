@@ -113,6 +113,22 @@ export class MockBleService implements IBleService {
       isDispensing: false,
     };
   }
+
+  async syncSchedules(schedules: import('../../types/schedule').ScheduleRecord[]): Promise<boolean> {
+    console.log(`[MockBLE] Syncing ${schedules.length} schedules`);
+    if (!this.isConnected) throw new Error('Not connected');
+    return new Promise((resolve) => {
+      setTimeout(() => resolve(true), 1000);
+    });
+  }
+
+  async sendCalibrationCommand(step: import('./types').CalibrationStep, knownWeight?: number): Promise<boolean> {
+    console.log(`[MockBLE] Sending calibration step: ${step}`, knownWeight ? `with weight ${knownWeight}g` : '');
+    if (!this.isConnected) throw new Error('Not connected');
+    return new Promise((resolve) => {
+      setTimeout(() => resolve(true), 1000);
+    });
+  }
 }
 
 // Export a singleton instance

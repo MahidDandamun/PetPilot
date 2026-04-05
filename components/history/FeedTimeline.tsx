@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, FlatList, useColorScheme } from 'react-native';
+import Animated, { FadeInUp, FadeOutRight } from 'react-native-reanimated';
 import Colors from '@/constants/Colors';
 import { Typography } from '@/constants/Typography';
 import { FeedRecord } from '@/services/database/feedQueries';
@@ -12,14 +13,18 @@ export const FeedTimeline: React.FC<FeedTimelineProps> = ({ feedLogs }) => {
   const colorScheme = useColorScheme();
   const theme = Colors[(colorScheme ?? 'light') as 'light' | 'dark'];
 
-  const renderItem = ({ item }: { item: FeedRecord }) => {
+  const renderItem = ({ item, index }: { item: FeedRecord; index: number }) => {
     const isSuccess = item.status === 'success';
     const dateObj = new Date(item.timestamp);
     const dateStr = dateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
     const timeStr = dateObj.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
 
     return (
-      <View style={[styles.card, { backgroundColor: theme.cardBackground }]}>
+      <Animated.View 
+        entering={FadeInUp.delay(Math.min(index * 50, 500))} 
+        exiting={FadeOutRight}
+        style={[styles.card, { backgroundColor: theme.cardBackground }]}
+      >
         <View style={styles.cardHeader}>
           <Text style={[Typography.heading3, { color: theme.text }]}>{dateStr} at {timeStr}</Text>
           
@@ -39,7 +44,7 @@ export const FeedTimeline: React.FC<FeedTimelineProps> = ({ feedLogs }) => {
         <Text style={[Typography.body, { color: theme.textMuted, marginTop: 4 }]}>
           Portion: {item.portionSize}g
         </Text>
-      </View>
+      </Animated.View>
     );
   };
 

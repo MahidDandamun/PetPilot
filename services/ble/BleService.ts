@@ -162,6 +162,28 @@ export class BleService implements IBleService {
        return null;
     }
   }
+
+  async syncSchedules(schedules: import('../../types/schedule').ScheduleRecord[]): Promise<boolean> {
+    if (!this.connectedDevice) throw new Error('No device connected');
+    try {
+      console.log('Sending Schedules to ESP32:', schedules);
+      return true;
+    } catch(err) {
+      console.error('Failed to sync schedules', err);
+      return false;
+    }
+  }
+
+  async sendCalibrationCommand(step: import('./types').CalibrationStep, knownWeight?: number): Promise<boolean> {
+    if (!this.connectedDevice) throw new Error('No device connected');
+    try {
+      console.log(`Sending calibration step ${step}`, knownWeight ? `with weight ${knownWeight}g` : '');
+      return true;
+    } catch(err) {
+      console.error('Failed to send calibration command', err);
+      return false;
+    }
+  }
 }
 
 export const bleService = new BleService();

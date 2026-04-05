@@ -32,5 +32,37 @@ export async function runMigrations(db: SQLite.SQLiteDatabase) {
     }
   }
 
-  // Future migrations go here (if version < 2, etc.)
+  // Migration 2: Schedules and Device Config
+  if (currentVersion < 2) {
+    console.log('[DB] Running Migration 2: Create schedules & config tables');
+    
+    // Schedules Table
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS schedules (
+        id TEXT PRIMARY KEY NOT NULL,
+        timeHM TEXT NOT NULL,
+        portionSize INTEGER NOT NULL,
+        enabled INTEGER NOT NULL
+      );
+    `);
+
+    // Device Config Table
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS device_config (
+        id INTEGER PRIMARY KEY NOT NULL,
+        autoFeederEnabled INTEGER NOT NULL DEFAULT 1,
+        dailyLimitPortions INTEGER NOT NULL DEFAULT 10
+      );
+    `);
+
+    // Insert Default Config Row
+    await db.execAsync(`
+      INSERT OR IGNORE INTO device_config (id, autoFeederEnabled, dailyLimitPortions)
+      VALUES (1, 1, 10);
+    `);
+
+    await db.runAsync('UPDATE schema_version SET version = 2;');
+  }
+
+  // Future migrations go here...
 }

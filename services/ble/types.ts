@@ -35,4 +35,10 @@ export interface IBleService {
   // Commands
   sendFeedCommand(portionSize?: number): Promise<boolean>;
   readStatus(): Promise<DeviceStatus | null>;
+  
+  // Phase 4 Commands
+  syncSchedules(schedules: import('../../types/schedule').ScheduleRecord[]): Promise<boolean>;
+  sendCalibrationCommand(step: CalibrationStep, knownWeight?: number): Promise<boolean>;
 }
+
+export type CalibrationStep = 'initial' | 'tare' | 'calibrate' | 'done';

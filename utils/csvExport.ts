@@ -1,4 +1,4 @@
-import { documentDirectory, EncodingType, writeAsStringAsync } from 'expo-file-system';
+import { documentDirectory, EncodingType, writeAsStringAsync } from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { getFeedHistory } from '@/services/database/feedQueries';
 

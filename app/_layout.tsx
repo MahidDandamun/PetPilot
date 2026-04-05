@@ -6,6 +6,8 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
+import { Toast } from '@/components/ui/Toast';
+import { useNotifications } from '@/hooks/useNotifications';
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -43,20 +45,24 @@ export default function RootLayout() {
 
 function RootLayoutNav() {
   const colorScheme = useColorScheme();
+  useNotifications(); // Initialize notification permissions
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen
-          name="device/connect"
-          options={{ title: 'Connect Device', presentation: 'modal' }}
-        />
-        <Stack.Screen
-          name="device/calibrate"
-          options={{ title: 'Calibrate', presentation: 'modal' }}
-        />
-      </Stack>
+      <>
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="device/connect"
+            options={{ title: 'Connect Device', presentation: 'modal' }}
+          />
+          <Stack.Screen
+            name="device/calibrate"
+            options={{ title: 'Calibrate', presentation: 'modal' }}
+          />
+        </Stack>
+        <Toast />
+      </>
     </ThemeProvider>
   );
 }
