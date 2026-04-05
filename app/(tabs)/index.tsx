@@ -108,7 +108,7 @@ export default function DashboardScreen() {
           <PetStatusCard 
             pet={selectedPet} 
             statusText={statusText} 
-            onFeedNow={() => console.log('Feed now')} 
+            onFeedNow={() => {}} 
           />
         </View>
 

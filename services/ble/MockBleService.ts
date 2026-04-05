@@ -12,22 +12,22 @@ export class MockBleService implements IBleService {
   private mockStatusInterval?: NodeJS.Timeout;
 
   init() {
-    console.log('[MockBLE] Initialized');
+    // console.log('[MockBLE] Initialized');
   }
 
   destroy() {
     this.stopScan();
     this.disconnect();
-    console.log('[MockBLE] Destroyed');
+    // console.log('[MockBLE] Destroyed');
   }
 
   async requestPermissions(): Promise<boolean> {
-    console.log('[MockBLE] Permissions granted automatically');
+    // console.log('[MockBLE] Permissions granted automatically');
     return true; // Always grant in mock mode
   }
 
   startScan(onDeviceFound: (device: PetPilotDevice) => void) {
-    console.log('[MockBLE] Scanning started...');
+    // console.log('[MockBLE] Scanning started...');
     this.isScanning = true;
 
     // Simulate discovering devices over time
@@ -43,12 +43,12 @@ export class MockBleService implements IBleService {
   }
 
   stopScan() {
-    console.log('[MockBLE] Scanning stopped');
+    // console.log('[MockBLE] Scanning stopped');
     this.isScanning = false;
   }
 
   async connect(deviceId: string): Promise<PetPilotDevice> {
-    console.log(`[MockBLE] Connecting to ${deviceId}...`);
+    // console.log(`[MockBLE] Connecting to ${deviceId}...`);
     this.stopScan();
     
     return new Promise((resolve) => {
@@ -73,7 +73,7 @@ export class MockBleService implements IBleService {
   }
 
   async disconnect(): Promise<void> {
-    console.log('[MockBLE] Disconnecting...');
+    // console.log('[MockBLE] Disconnecting...');
     if (this.isConnected) {
       this.isConnected = false;
       if (this.mockStatusInterval) clearInterval(this.mockStatusInterval);
@@ -93,12 +93,12 @@ export class MockBleService implements IBleService {
   }
 
   async sendFeedCommand(portionSize: number = 1): Promise<boolean> {
-    console.log(`[MockBLE] Sending feed command: ${portionSize} portion(s)`);
+    // console.log(`[MockBLE] Sending feed command: ${portionSize} portion(s)`);
     if (!this.isConnected) throw new Error('Not connected');
     
     return new Promise((resolve) => {
       setTimeout(() => {
-        console.log('[MockBLE] Feed command acknowledged');
+        // console.log('[MockBLE] Feed command acknowledged');
         resolve(true);
       }, 1000);
     });
@@ -115,7 +115,7 @@ export class MockBleService implements IBleService {
   }
 
   async syncSchedules(schedules: import('../../types/schedule').ScheduleRecord[]): Promise<boolean> {
-    console.log(`[MockBLE] Syncing ${schedules.length} schedules`);
+    // console.log(`[MockBLE] Syncing ${schedules.length} schedules`);
     if (!this.isConnected) throw new Error('Not connected');
     return new Promise((resolve) => {
       setTimeout(() => resolve(true), 1000);
@@ -123,7 +123,7 @@ export class MockBleService implements IBleService {
   }
 
   async sendCalibrationCommand(step: import('./types').CalibrationStep, knownWeight?: number): Promise<boolean> {
-    console.log(`[MockBLE] Sending calibration step: ${step}`, knownWeight ? `with weight ${knownWeight}g` : '');
+    // console.log(`[MockBLE] Sending calibration step: ${step}`, knownWeight ? `with weight ${knownWeight}g` : '');
     if (!this.isConnected) throw new Error('Not connected');
     return new Promise((resolve) => {
       setTimeout(() => resolve(true), 1000);

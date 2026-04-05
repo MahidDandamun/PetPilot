@@ -15,72 +15,92 @@ export interface FeedStats {
 }
 
 export async function insertFeedRecord(record: FeedRecord): Promise<void> {
-  const db = await getDB();
-  await db.runAsync(
-    'INSERT INTO feeds (id, timestamp, portionSize, status) VALUES (?, ?, ?, ?)',
-    record.id,
-    record.timestamp,
-    record.portionSize,
-    record.status
-  );
+  try {
+    const db = await getDB();
+    await db.runAsync(
+      'INSERT INTO feeds (id, timestamp, portionSize, status) VALUES (?, ?, ?, ?)',
+      record.id,
+      record.timestamp,
+      record.portionSize,
+      record.status
+    );
+  } catch (err) {
+    console.error('insertFeedRecord Error:', err);
+    throw err;
+  }
 }
 
 export async function getFeedHistory(limit: number = 50, offset: number = 0, days?: number): Promise<FeedRecord[]> {
-  const db = await getDB();
-  
-  if (days !== undefined) {
-    const cutoffTime = Date.now() - (days * 24 * 60 * 60 * 1000);
+  try {
+    const db = await getDB();
+    
+    if (days !== undefined) {
+      const cutoffTime = Date.now() - (days * 24 * 60 * 60 * 1000);
+      const rows = await db.getAllAsync<FeedRecord>(
+        'SELECT * FROM feeds WHERE timestamp >= ? ORDER BY timestamp DESC LIMIT ? OFFSET ?',
+        cutoffTime,
+        limit,
+        offset
+      );
+      return rows;
+    }
+    
     const rows = await db.getAllAsync<FeedRecord>(
-      'SELECT * FROM feeds WHERE timestamp >= ? ORDER BY timestamp DESC LIMIT ? OFFSET ?',
-      cutoffTime,
+      'SELECT * FROM feeds ORDER BY timestamp DESC LIMIT ? OFFSET ?',
       limit,
       offset
     );
     return rows;
+  } catch (err) {
+    console.error('getFeedHistory Error:', err);
+    throw err;
   }
-  
-  const rows = await db.getAllAsync<FeedRecord>(
-    'SELECT * FROM feeds ORDER BY timestamp DESC LIMIT ? OFFSET ?',
-    limit,
-    offset
-  );
-  return rows;
 }
 
 export async function getFeedStats(daysOffset: number = 7): Promise<FeedStats> {
-  const db = await getDB();
-  const cutoffTime = Date.now() - (daysOffset * 24 * 60 * 60 * 1000);
-  
-  const rows = await db.getAllAsync<{ status: string; portionSize: number }>(
-    'SELECT status, portionSize FROM feeds WHERE timestamp >= ?',
-    cutoffTime
-  );
+  try {
+    const db = await getDB();
+    const cutoffTime = Date.now() - (daysOffset * 24 * 60 * 60 * 1000);
+    
+    const rows = await db.getAllAsync<{ status: string; portionSize: number }>(
+      'SELECT status, portionSize FROM feeds WHERE timestamp >= ?',
+      cutoffTime
+    );
 
-  let totalFed = rows.length;
-  let successfulFeeds = 0;
-  let missedCount = 0;
-  let totalPortions = 0;
+    let totalFed = rows.length;
+    let successfulFeeds = 0;
+    let missedCount = 0;
+    let totalPortions = 0;
 
-  for (const row of rows) {
-    if (row.status === 'success') {
-      successfulFeeds++;
-      totalPortions += row.portionSize;
-    } else if (row.status === 'missed' || row.status === 'error') {
-      missedCount++;
+    for (const row of rows) {
+      if (row.status === 'success') {
+        successfulFeeds++;
+        totalPortions += row.portionSize;
+      } else if (row.status === 'missed' || row.status === 'error') {
+        missedCount++;
+      }
     }
+
+    const successRate = totalFed > 0 ? Math.round((successfulFeeds / totalFed) * 100) : 0;
+
+    return {
+      totalFed,
+      successRate,
+      missedCount,
+      totalPortions
+    };
+  } catch (err) {
+    console.error('getFeedStats Error:', err);
+    throw err;
   }
-
-  const successRate = totalFed > 0 ? Math.round((successfulFeeds / totalFed) * 100) : 0;
-
-  return {
-    totalFed,
-    successRate,
-    missedCount,
-    totalPortions
-  };
 }
 
 export async function clearFeedHistory(): Promise<void> {
-  const db = await getDB();
-  await db.runAsync('DELETE FROM feeds');
+  try {
+    const db = await getDB();
+    await db.runAsync('DELETE FROM feeds');
+  } catch (err) {
+    console.error('clearFeedHistory Error:', err);
+    throw err;
+  }
 }

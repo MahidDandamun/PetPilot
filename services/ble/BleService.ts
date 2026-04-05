@@ -41,7 +41,7 @@ export class BleService implements IBleService {
           grants['android.permission.ACCESS_FINE_LOCATION'] === PermissionsAndroid.RESULTS.GRANTED
         );
       } catch (err) {
-        console.warn('Failed to request permissions', err);
+        // console.warn('Failed to request permissions', err);
         return false;
       }
     }
@@ -56,7 +56,7 @@ export class BleService implements IBleService {
       if (state === State.PoweredOn) {
         this.manager?.startDeviceScan(null, null, (error, device) => {
           if (error) {
-            console.error('BLE Scan Error:', error);
+            // console.error('BLE Scan Error:', error);
             return;
           }
 
@@ -92,7 +92,7 @@ export class BleService implements IBleService {
       this.connectedDevice = device;
 
       this.disconnectSubscription = device.onDisconnected((error, dev) => {
-        console.log('Device Disconnected', error);
+        // console.log('Device Disconnected', error);
         this.connectedDevice = null;
         if (this.disconnectCallback) this.disconnectCallback();
       });
@@ -104,7 +104,7 @@ export class BleService implements IBleService {
         _nativeDevice: device,
       };
     } catch (error) {
-      console.error('Failed to connect', error);
+      // console.error('Failed to connect', error);
       throw error;
     }
   }
@@ -137,10 +137,10 @@ export class BleService implements IBleService {
       //   BLE_CONSTANTS.COMMAND_CHAR_UUID,
       //   btoa('FEED_NOW:1')
       // );
-      console.log(`Command sent: Feed ${portionSize} portions`);
+      // console.log(`Command sent: Feed ${portionSize} portions`);
       return true;
     } catch (error) {
-       console.error('Failed to send Feed command', error);
+       // console.error('Failed to send Feed command', error);
        return false;
     }
   }
@@ -158,7 +158,7 @@ export class BleService implements IBleService {
          isDispensing: false,
        };
     } catch (error) {
-       console.error('Failed to read status', error);
+       // console.error('Failed to read status', error);
        return null;
     }
   }
@@ -166,10 +166,10 @@ export class BleService implements IBleService {
   async syncSchedules(schedules: import('../../types/schedule').ScheduleRecord[]): Promise<boolean> {
     if (!this.connectedDevice) throw new Error('No device connected');
     try {
-      console.log('Sending Schedules to ESP32:', schedules);
+      // console.log('Sending Schedules to ESP32:', schedules);
       return true;
     } catch(err) {
-      console.error('Failed to sync schedules', err);
+      // console.error('Failed to sync schedules', err);
       return false;
     }
   }
@@ -177,10 +177,10 @@ export class BleService implements IBleService {
   async sendCalibrationCommand(step: import('./types').CalibrationStep, knownWeight?: number): Promise<boolean> {
     if (!this.connectedDevice) throw new Error('No device connected');
     try {
-      console.log(`Sending calibration step ${step}`, knownWeight ? `with weight ${knownWeight}g` : '');
+      // console.log(`Sending calibration step ${step}`, knownWeight ? `with weight ${knownWeight}g` : '');
       return true;
     } catch(err) {
-      console.error('Failed to send calibration command', err);
+      // console.error('Failed to send calibration command', err);
       return false;
     }
   }

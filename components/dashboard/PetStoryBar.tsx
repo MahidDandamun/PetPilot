@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, View, Text, Pressable, StyleSheet } from 'react-native';
-import { Avatar } from '@/components/ui/Avatar';
+import Avatar from '@/components/ui/Avatar';
 import { Typography } from '@/constants/Typography';
 import { spacing } from '@/constants/Layout';
 import Colors from '@/constants/Colors';
@@ -9,7 +9,7 @@ import { useColorScheme } from '@/components/useColorScheme';
 export interface Pet {
   id: string;
   name: string;
-  photo: any;
+  photo: import('react-native').ImageSourcePropType;
   colors: readonly [string, string, ...string[]];
 }
 

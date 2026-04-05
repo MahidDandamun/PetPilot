@@ -85,8 +85,9 @@ export function useBLE() {
       }
 
       return true;
-    } catch (err: any) {
-      setError(err?.message || 'Failed to connect to device');
+    } catch (err: unknown) {
+      const error = err as Error;
+      setError(error?.message || 'Failed to connect to device');
       setConnectionStatus('disconnected');
       return false;
     }
@@ -110,8 +111,9 @@ export function useBLE() {
 
     try {
       return await bleService.sendFeedCommand(portions);
-    } catch (err: any) {
-      setError(err?.message || 'Failed to send feed command');
+    } catch (err: unknown) {
+      const error = err as Error;
+      setError(error?.message || 'Failed to send feed command');
       return false;
     }
   }, [connectionStatus]);

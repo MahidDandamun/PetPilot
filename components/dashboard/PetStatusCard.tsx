@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Avatar } from '@/components/ui/Avatar';
+import Button from '@/components/ui/Button';
+import Avatar from '@/components/ui/Avatar';
 import { Clock } from 'lucide-react-native';
 import { Typography } from '@/constants/Typography';
 import { spacing } from '@/constants/Layout';

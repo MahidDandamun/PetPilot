@@ -26,7 +26,7 @@ interface ButtonProps {
   icon?: React.ReactNode;
 }
 
-export function Button({
+export default function Button({
   title,
   onPress,
   variant = 'primary',
@@ -71,6 +71,8 @@ export function Button({
     <Pressable
       onPress={onPress}
       disabled={disabled || loading}
+      accessibilityRole="button"
+      accessibilityLabel={title}
       style={({ pressed }) => [
         styles.button,
         {

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button } from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Typography } from '@/constants/Typography';
 import { spacing } from '@/constants/Layout';
@@ -115,7 +115,7 @@ export default function ConnectScreen() {
             <Text style={[Typography.heading3, { color: theme.foreground, marginBottom: spacing.s4 }]}>
               Found Devices
             </Text>
-            <ScrollView style={{ width: '100%' }}>
+            <ScrollView style={styles.deviceListScroll}>
               {availableDevices.map((device) => (
                 <Card key={device.id} size="md" style={styles.deviceCard}>
                   <View style={styles.deviceRow}>
@@ -146,7 +146,7 @@ export default function ConnectScreen() {
         )}
 
         {step === 2 && (
-          <View style={{ alignItems: 'center', gap: 16 }}>
+          <View style={styles.connectedContainer}>
              <Text style={[Typography.heading1, { color: theme.foreground }]}>Connected!</Text>
              <Text style={[Typography.body, { color: theme.mutedForeground }]}>Your feeder is ready to use.</Text>
           </View>
@@ -171,5 +171,7 @@ const styles = StyleSheet.create({
   deviceRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   deviceIcon: { width: 48, height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   deviceInfo: { flex: 1 },
-  connectBtn: { height: 40, paddingHorizontal: 16 }
+  connectBtn: { height: 40, paddingHorizontal: 16 },
+  deviceListScroll: { width: '100%' },
+  connectedContainer: { alignItems: 'center', gap: 16 }
 });

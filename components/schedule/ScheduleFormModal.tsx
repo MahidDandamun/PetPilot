@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, Modal, Pressable, TextInput } from 'react-native';
 import { useColorScheme } from '@/components/useColorScheme';
-import { Button } from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 import { Typography } from '@/constants/Typography';
 import { spacing } from '@/constants/Layout';
 import Colors from '@/constants/Colors';
@@ -108,10 +108,10 @@ export const ScheduleFormModal: React.FC<ScheduleFormModalProps> = ({ visible, o
           />
 
           <View style={styles.buttonRow}>
-            <Pressable style={styles.cancelBtn} onPress={onClose}>
+            <Pressable style={styles.cancelBtn} onPress={onClose} accessibilityLabel="Cancel" accessibilityRole="button">
               <Text style={[Typography.button, { color: theme.mutedForeground }]}>Cancel</Text>
             </Pressable>
-            <Button title="Save" onPress={handleSave} style={{ flex: 1 }} />
+            <Button title="Save" onPress={handleSave} style={styles.saveBtn} />
           </View>
         </View>
       </View>
@@ -141,5 +141,6 @@ const styles = StyleSheet.create({
     height: 56,
   },
   buttonRow: { flexDirection: 'row', marginTop: spacing.s8, gap: 16, alignItems: 'center' },
-  cancelBtn: { paddingVertical: 12, paddingHorizontal: 24 }
+  cancelBtn: { paddingVertical: 12, paddingHorizontal: 24 },
+  saveBtn: { flex: 1 }
 });

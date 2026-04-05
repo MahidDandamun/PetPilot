@@ -11,11 +11,11 @@ export async function runMigrations(db: SQLite.SQLiteDatabase) {
   const currentVersionResult = await db.getAllAsync<{ version: number }>('SELECT version FROM schema_version LIMIT 1;');
   const currentVersion = currentVersionResult.length > 0 ? currentVersionResult[0].version : 0;
 
-  console.log(`[DB] Current Schema Version: ${currentVersion}`);
+  // console.log(`[DB] Current Schema Version: ${currentVersion}`);
 
   // Migration 1: Initial schema for feeds
   if (currentVersion < 1) {
-    console.log('[DB] Running Migration 1: Create feeds table');
+    // console.log('[DB] Running Migration 1: Create feeds table');
     await db.execAsync(`
       CREATE TABLE IF NOT EXISTS feeds (
         id TEXT PRIMARY KEY NOT NULL,
@@ -34,7 +34,7 @@ export async function runMigrations(db: SQLite.SQLiteDatabase) {
 
   // Migration 2: Schedules and Device Config
   if (currentVersion < 2) {
-    console.log('[DB] Running Migration 2: Create schedules & config tables');
+    // console.log('[DB] Running Migration 2: Create schedules & config tables');
     
     // Schedules Table
     await db.execAsync(`

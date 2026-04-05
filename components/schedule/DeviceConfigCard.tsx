@@ -33,15 +33,15 @@ export const DeviceConfigCard: React.FC<DeviceConfigCardProps> = ({ config, onUp
       </View>
       
       <View style={styles.row}>
-         <View style={{ flex: 1 }}>
+         <View style={styles.flex1}>
             <Text style={[Typography.body, { color: theme.foreground, fontWeight: '600' }]}>Enable Auto-Feeder</Text>
             <Text style={[Typography.bodyTiny, { color: theme.mutedForeground }]}>Pause all scheduled jobs</Text>
          </View>
          <Switch value={config.autoFeederEnabled} onValueChange={handleToggleAutoFeeder} />
       </View>
 
-      <View style={[styles.row, { borderTopWidth: 1, borderTopColor: theme.mutedForeground + '30', paddingTop: spacing.s4 }]}>
-         <View style={{ flex: 1 }}>
+      <View style={[styles.row, styles.dividerTop, { borderTopColor: theme.mutedForeground + '30' }]}>
+         <View style={styles.flex1}>
             <Text style={[Typography.body, { color: theme.foreground, fontWeight: '600' }]}>Daily Limit</Text>
             <Text style={[Typography.bodyTiny, { color: theme.mutedForeground }]}>Max portions to dispense</Text>
          </View>
@@ -64,5 +64,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: { flexDirection: 'row', alignItems: 'center' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: spacing.s2 },
-  limitContainer: { flexDirection: 'row', alignItems: 'baseline' }
+  limitContainer: { flexDirection: 'row', alignItems: 'baseline' },
+  flex1: { flex: 1 },
+  dividerTop: { borderTopWidth: 1, paddingTop: spacing.s4 }
 });

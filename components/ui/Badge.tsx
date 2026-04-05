@@ -13,7 +13,7 @@ interface BadgeProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function Badge({ label, variant = 'info', style }: BadgeProps) {
+export default function Badge({ label, variant = 'info', style }: BadgeProps) {
   const colorScheme = useColorScheme() ?? 'light';
   const theme = Colors[colorScheme];
 

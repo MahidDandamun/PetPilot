@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Image, StyleSheet, StyleProp, ViewStyle } from 'react-native';
+import { View, Image, StyleSheet, StyleProp, ViewStyle, ImageSourcePropType } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { shadows } from '@/constants/Layout';
 import Colors from '@/constants/Colors';
@@ -8,14 +8,14 @@ import { useColorScheme } from '@/components/useColorScheme';
 export type AvatarSize = 'md' | 'lg';
 
 interface AvatarProps {
-  source: any; // Image source
+  source: ImageSourcePropType; // Image source
   size?: AvatarSize;
   colors?: readonly [string, string, ...string[]];
   style?: StyleProp<ViewStyle>;
   active?: boolean; // Shows the active gradient ring
 }
 
-export function Avatar({
+export default function Avatar({
   source,
   size = 'lg',
   colors = ['#A78BFA', '#D8B4FE'], // Default primary to purple-300
@@ -50,12 +50,13 @@ export function Avatar({
       >
         <Image
           source={source}
-          style={{
-            width: '100%',
-            height: '100%',
-            borderRadius: dim / 2,
-            backgroundColor: theme.background,
-          }}
+          style={[
+            styles.image,
+            {
+              borderRadius: dim / 2,
+              backgroundColor: theme.background,
+            }
+          ]}
           resizeMode="cover"
         />
       </LinearGradient>
@@ -90,5 +91,9 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 5,
+  },
+  image: {
+    width: '100%',
+    height: '100%',
   },
 });

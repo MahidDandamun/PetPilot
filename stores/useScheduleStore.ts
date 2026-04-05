@@ -10,7 +10,6 @@ import {
 } from '@/services/database/scheduleQueries';
 import { bleService } from '@/services/ble';
 import { useDeviceStore } from './useDeviceStore';
-import * as Haptics from 'expo-haptics';
 
 interface ScheduleState {
   schedules: ScheduleRecord[];
@@ -74,9 +73,6 @@ export const useScheduleStore = create<ScheduleState>((set, get) => ({
 
   toggleSchedule: async (id) => {
     try {
-      // Small trigger feedback on toggle click
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-
       const { schedules } = get();
       const existing = schedules.find((s) => s.id === id);
       if (!existing) return;

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, View, Text, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Button } from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 import { Typography } from '@/constants/Typography';
 import { spacing } from '@/constants/Layout';
 import Colors from '@/constants/Colors';
@@ -68,7 +68,7 @@ export default function CalibrateScreen() {
             <Text style={[Typography.body, { color: theme.mutedForeground, textAlign: 'center', marginBottom: spacing.s8, paddingHorizontal: spacing.s5 }]}>
               Ensure the food bowl is completely empty and clean before continuing to zero out the scale.
             </Text>
-            <Button title="Tare Scale (0g)" onPress={handleTare} loading={isLoading} style={{ width: '100%' }} />
+            <Button title="Tare Scale (0g)" onPress={handleTare} loading={isLoading} style={styles.fullWidthBtn} />
           </View>
         );
       case 'calibrate':
@@ -83,7 +83,7 @@ export default function CalibrateScreen() {
             <Text style={[Typography.body, { color: theme.mutedForeground, textAlign: 'center', marginBottom: spacing.s8, paddingHorizontal: spacing.s5 }]}>
               Place exactly 100g of weight into the bowl (e.g., a known standard weight) so the system can calibrate properly.
             </Text>
-            <Button title="Calibrate (100g)" onPress={handleCalibrate} loading={isLoading} style={{ width: '100%' }} />
+            <Button title="Calibrate (100g)" onPress={handleCalibrate} loading={isLoading} style={styles.fullWidthBtn} />
           </View>
         );
       case 'done':
@@ -98,7 +98,7 @@ export default function CalibrateScreen() {
             <Text style={[Typography.body, { color: theme.mutedForeground, textAlign: 'center', marginBottom: spacing.s8 }]}>
               Your PetPilot scale is now calibrated and ready!
             </Text>
-            <Button title="Return to Settings" onPress={() => router.back()} style={{ width: '100%' }} />
+            <Button title="Return to Settings" onPress={() => router.back()} style={styles.fullWidthBtn} />
           </View>
         );
     }
@@ -111,7 +111,7 @@ export default function CalibrateScreen() {
           <ChevronLeft size={24} color={theme.foreground} />
         </Pressable>
         <Text style={[Typography.heading3, { color: theme.foreground }]}>Calibration Wizard</Text>
-        <View style={{ width: 24 }} />
+        <View style={styles.headerSpacer} />
       </View>
 
       <View style={styles.content}>
@@ -142,5 +142,7 @@ const styles = StyleSheet.create({
   content: { flex: 1, padding: spacing.s6 },
   centerContent: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   iconCircle: { width: 96, height: 96, borderRadius: 48, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.s6 },
-  errorBox: { flexDirection: 'row', alignItems: 'center', padding: spacing.s4, borderRadius: spacing.s3, marginBottom: spacing.s6 }
+  errorBox: { flexDirection: 'row', alignItems: 'center', padding: spacing.s4, borderRadius: spacing.s3, marginBottom: spacing.s6 },
+  fullWidthBtn: { width: '100%' },
+  headerSpacer: { width: 24 }
 });

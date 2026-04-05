@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, FlatList, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button } from '@/components/ui/Button';
+import Button from '@/components/ui/Button';
 import { Typography } from '@/constants/Typography';
 import { spacing } from '@/constants/Layout';
 import Colors from '@/constants/Colors';
@@ -65,12 +65,12 @@ export default function ScheduleScreen() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={
-          <View style={{ marginBottom: spacing.s4 }}>
+          <View style={styles.listHeaderContainer}>
              <DeviceConfigCard 
                config={config} 
                onUpdateConfig={(newConf) => updateConfig(newConf)} 
              />
-             <Text style={[Typography.heading3, { color: theme.foreground, marginTop: spacing.s4, marginBottom: spacing.s2 }]}>
+             <Text style={[Typography.heading3, styles.feedsTitle, { color: theme.foreground }]}>
                Scheduled Feeds
              </Text>
           </View>
@@ -114,4 +114,6 @@ const styles = StyleSheet.create({
   addButton: { width: 44, height: 44, borderRadius: 22, paddingHorizontal: 0 },
   listContent: { paddingHorizontal: spacing.s6, paddingBottom: 120 },
   emptyContainer: { paddingVertical: 48, alignItems: 'center' },
+  listHeaderContainer: { marginBottom: spacing.s4 },
+  feedsTitle: { marginTop: spacing.s4, marginBottom: spacing.s2 },
 });
