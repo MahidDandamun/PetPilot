@@ -1,5 +1,6 @@
-import React from 'react';
-import { View, Text, StyleSheet, FlatList, useColorScheme } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, FlatList, Pressable } from 'react-native';
+import { useColorScheme } from '@/components/useColorScheme';
 import Animated, { FadeInUp, FadeOutRight } from 'react-native-reanimated';
 import Colors from '@/constants/Colors';
 import { Typography } from '@/constants/Typography';
@@ -12,6 +13,10 @@ interface FeedTimelineProps {
 export const FeedTimeline: React.FC<FeedTimelineProps> = ({ feedLogs }) => {
   const colorScheme = useColorScheme();
   const theme = Colors[(colorScheme ?? 'light') as 'light' | 'dark'];
+  const [showAll, setShowAll] = useState(false);
+
+  const INITIAL_LIMIT = 5;
+  const displayedLogs = showAll ? feedLogs : feedLogs.slice(0, INITIAL_LIMIT);
 
   const renderItem = ({ item, index }: { item: FeedRecord; index: number }) => {
     const isSuccess = item.status === 'success';
@@ -59,14 +64,26 @@ export const FeedTimeline: React.FC<FeedTimelineProps> = ({ feedLogs }) => {
   }
 
   return (
-    <FlatList
-      data={feedLogs}
-      keyExtractor={(item) => item.id}
-      renderItem={renderItem}
-      contentContainerStyle={styles.listContainer}
-      ItemSeparatorComponent={() => <View style={styles.separator} />}
-      scrollEnabled={false} // Assume parent will provide scrolling if needed
-    />
+    <>
+      <FlatList
+        data={displayedLogs}
+        keyExtractor={(item) => item.id}
+        renderItem={renderItem}
+        contentContainerStyle={styles.listContainer}
+        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        scrollEnabled={false} // Assume parent will provide scrolling if needed
+      />
+      {feedLogs.length > INITIAL_LIMIT && (
+        <Pressable 
+          onPress={() => setShowAll(!showAll)}
+          style={[styles.toggleButton, { backgroundColor: theme.cardBackground }]}
+        >
+          <Text style={[Typography.button, { color: theme.primary }]}>
+            {showAll ? 'Show Less' : `View All (${feedLogs.length} logs)`}
+          </Text>
+        </Pressable>
+      )}
+    </>
   );
 };
 
@@ -100,5 +117,18 @@ const styles = StyleSheet.create({
   },
   separator: {
     height: 12,
+  },
+  toggleButton: {
+    marginHorizontal: 24,
+    marginBottom: 24,
+    paddingVertical: 12,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 1,
   }
 });

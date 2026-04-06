@@ -13,6 +13,7 @@ export interface DeviceStatus {
   foodLevelPercent: number;
   lastFedTimestamp: number | null;
   isDispensing: boolean;
+  bowlFoodPercent?: number;
 }
 
 export type ConnectionState = 'disconnected' | 'connecting' | 'connected' | 'disconnecting';

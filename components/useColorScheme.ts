@@ -1,6 +1,6 @@
-import { useColorScheme as useColorSchemeCore } from 'react-native';
+import { useThemeStore } from '@/stores/useThemeStore';
 
 export const useColorScheme = (): 'light' | 'dark' => {
-  const coreScheme = useColorSchemeCore();
-  return (coreScheme === 'dark' || coreScheme === 'light') ? coreScheme : 'light';
+  const resolved = useThemeStore((s) => s.resolved);
+  return resolved;
 };

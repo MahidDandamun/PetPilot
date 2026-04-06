@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View, Text, ScrollView, Pressable, ActivityIndicator, useColorScheme } from 'react-native';
+import { StyleSheet, View, Text, ScrollView, Pressable, ActivityIndicator } from 'react-native';
+import { useColorScheme } from '@/components/useColorScheme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Download } from 'lucide-react-native';
 
@@ -45,6 +46,7 @@ export default function HistoryScreen() {
       const d = new Date();
       d.setDate(d.getDate() - i);
       return {
+        key: `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`,
         dateStr: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
         value: 0
       };
@@ -53,8 +55,8 @@ export default function HistoryScreen() {
     feedLogs.forEach(log => {
       if (log.status !== 'success') return;
       const d = new Date(log.timestamp);
-      const dateStr = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-      const dayData = chartDays.find(d => d.dateStr === dateStr);
+      const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      const dayData = chartDays.find(d => d.key === key);
       if (dayData) {
         dayData.value += log.portionSize;
       }

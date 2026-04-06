@@ -19,10 +19,7 @@ export async function insertFeedRecord(record: FeedRecord): Promise<void> {
     const db = await getDB();
     await db.runAsync(
       'INSERT INTO feeds (id, timestamp, portionSize, status) VALUES (?, ?, ?, ?)',
-      record.id,
-      record.timestamp,
-      record.portionSize,
-      record.status
+      [record.id, record.timestamp, record.portionSize, record.status]
     );
   } catch (err) {
     console.error('insertFeedRecord Error:', err);
@@ -38,17 +35,14 @@ export async function getFeedHistory(limit: number = 50, offset: number = 0, day
       const cutoffTime = Date.now() - (days * 24 * 60 * 60 * 1000);
       const rows = await db.getAllAsync<FeedRecord>(
         'SELECT * FROM feeds WHERE timestamp >= ? ORDER BY timestamp DESC LIMIT ? OFFSET ?',
-        cutoffTime,
-        limit,
-        offset
+        [cutoffTime, limit, offset]
       );
       return rows;
     }
     
     const rows = await db.getAllAsync<FeedRecord>(
       'SELECT * FROM feeds ORDER BY timestamp DESC LIMIT ? OFFSET ?',
-      limit,
-      offset
+      [limit, offset]
     );
     return rows;
   } catch (err) {
@@ -64,7 +58,7 @@ export async function getFeedStats(daysOffset: number = 7): Promise<FeedStats> {
     
     const rows = await db.getAllAsync<{ status: string; portionSize: number }>(
       'SELECT status, portionSize FROM feeds WHERE timestamp >= ?',
-      cutoffTime
+      [cutoffTime]
     );
 
     let totalFed = rows.length;

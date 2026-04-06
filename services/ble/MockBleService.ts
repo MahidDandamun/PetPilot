@@ -93,14 +93,11 @@ export class MockBleService implements IBleService {
   }
 
   async sendFeedCommand(portionSize: number = 1): Promise<boolean> {
-    // console.log(`[MockBLE] Sending feed command: ${portionSize} portion(s)`);
-    if (!this.isConnected) throw new Error('Not connected');
-    
+    // In mock mode, always succeed — no connection required for demo/screenshots
     return new Promise((resolve) => {
       setTimeout(() => {
-        // console.log('[MockBLE] Feed command acknowledged');
         resolve(true);
-      }, 1000);
+      }, 800);
     });
   }
 
@@ -115,18 +112,16 @@ export class MockBleService implements IBleService {
   }
 
   async syncSchedules(schedules: import('../../types/schedule').ScheduleRecord[]): Promise<boolean> {
-    // console.log(`[MockBLE] Syncing ${schedules.length} schedules`);
-    if (!this.isConnected) throw new Error('Not connected');
+    // In mock mode, always succeed — no connection required for demo
     return new Promise((resolve) => {
-      setTimeout(() => resolve(true), 1000);
+      setTimeout(() => resolve(true), 500);
     });
   }
 
   async sendCalibrationCommand(step: import('./types').CalibrationStep, knownWeight?: number): Promise<boolean> {
-    // console.log(`[MockBLE] Sending calibration step: ${step}`, knownWeight ? `with weight ${knownWeight}g` : '');
-    if (!this.isConnected) throw new Error('Not connected');
+    // In mock mode, always succeed — no connection required for demo
     return new Promise((resolve) => {
-      setTimeout(() => resolve(true), 1000);
+      setTimeout(() => resolve(true), 800);
     });
   }
 }

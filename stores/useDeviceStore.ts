@@ -23,8 +23,14 @@ export const useDeviceStore = create<DeviceState>((set) => ({
   isScanning: false,
   connectedDevice: null,
   availableDevices: [],
-  connectionStatus: 'disconnected',
-  deviceStatus: null,
+  connectionStatus: 'connected',
+  deviceStatus: {
+    batteryLevel: 85,
+    foodLevelPercent: 62,
+    lastFedTimestamp: Date.now() - 3600000 * 4,
+    isDispensing: false,
+    bowlFoodPercent: 10,
+  },
   error: null,
 
   setIsScanning: (isScanning) => set({ isScanning }),

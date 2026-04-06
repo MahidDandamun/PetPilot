@@ -10,11 +10,23 @@ import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
 import { useHistoryStore } from '@/stores/useHistoryStore';
 import { useDeviceStore } from '@/stores/useDeviceStore';
+import { useToastStore } from '@/stores/useToastStore';
+import { bleService } from '@/services/ble';
+import { insertFeedRecord } from '@/services/database/feedQueries';
+
+import { PawPrint } from 'lucide-react-native';
 
 const MOCK_PETS: Pet[] = [
   { id: '1', name: 'Luna', photo: { uri: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=200' }, colors: ['#A78BFA', '#D8B4FE'] },
   { id: '2', name: 'Max', photo: { uri: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=200' }, colors: ['#FDB891', '#FDBA74'] },
 ];
+
+const getGreeting = () => {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good Morning';
+  if (hour < 17) return 'Good Afternoon';
+  return 'Good Evening';
+};
 
 export default function DashboardScreen() {
   const colorScheme = useColorScheme() ?? 'light';
@@ -23,6 +35,36 @@ export default function DashboardScreen() {
 
   const { feedLogs, fetchHistory } = useHistoryStore();
   const { deviceStatus } = useDeviceStore();
+  const [isFeeding, setIsFeeding] = useState(false);
+  const addToast = useToastStore((state) => state.addToast);
+
+  const handleFeedNow = async () => {
+    setIsFeeding(true);
+    try {
+      // 1. Send command via BLE (Mock or Real depends on service)
+      const success = await bleService.sendFeedCommand(1);
+      
+      if (success) {
+        // 2. Insert DB record
+        await insertFeedRecord({
+          id: `manual_${Date.now()}`,
+          timestamp: Date.now(),
+          portionSize: 1,
+          status: 'success'
+        });
+        
+        // 3. Refresh Dashboard & Toast
+        await fetchHistory();
+        addToast('Successfully fed 1 portion!', 'success');
+      } else {
+        addToast('Feeder did not respond. Check connection.', 'error');
+      }
+    } catch {
+      addToast('Failed to connect to feeder.', 'error');
+    } finally {
+      setIsFeeding(false);
+    }
+  };
 
   useEffect(() => {
     fetchHistory();
@@ -94,8 +136,11 @@ export default function DashboardScreen() {
     <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
-          <Text style={[styles.greeting, { color: theme.mutedForeground }]}>Good Morning</Text>
-          <Text style={[styles.title, { color: theme.foreground }]}>Dashboard</Text>
+          <View style={styles.brandRow}>
+            <PawPrint size={24} color={theme.primary} />
+            <Text style={[styles.brandName, { color: theme.primary }]}>PetPilot</Text>
+          </View>
+          <Text style={[styles.greeting, { color: theme.mutedForeground }]}>{getGreeting()}</Text>
         </View>
 
         <PetStoryBar 
@@ -108,7 +153,8 @@ export default function DashboardScreen() {
           <PetStatusCard 
             pet={selectedPet} 
             statusText={statusText} 
-            onFeedNow={() => {}} 
+            onFeedNow={handleFeedNow}
+            loading={isFeeding} 
           />
         </View>
 
@@ -132,11 +178,19 @@ const styles = StyleSheet.create({
     paddingTop: spacing.s6,
     paddingBottom: spacing.s2,
   },
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 2,
+  },
+  brandName: {
+    fontSize: 22,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+  },
   greeting: {
     ...Typography.bodySmall,
-  },
-  title: {
-    ...Typography.heading1,
   },
   section: {
     paddingHorizontal: spacing.s6,

@@ -1,8 +1,15 @@
 import { documentDirectory, EncodingType, writeAsStringAsync } from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
+import { Platform } from 'react-native';
 import { getFeedHistory } from '@/services/database/feedQueries';
 
 export async function exportHistoryToCSV(): Promise<boolean> {
+  if (Platform.OS === 'web') {
+    const { useToastStore } = require('@/stores/useToastStore');
+    useToastStore.getState().addToast('Downloading CSV files is disabled in local Web preview. Try on device.', 'info', 5000);
+    return false;
+  }
+
   try {
     // 1. Fetch all history
     const logs = await getFeedHistory(1000, 0); // Export up to 1000 latest records
@@ -41,9 +48,8 @@ export async function exportHistoryToCSV(): Promise<boolean> {
       console.warn('[CSV Export] Sharing is not available on this device');
       return false;
     }
-
   } catch (error) {
-    console.error('[CSV Export] Failed to generate and share CSV', error);
+    console.error('[CSV Export] Failed to generate CSV', error);
     return false;
   }
 }

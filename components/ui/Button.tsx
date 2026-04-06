@@ -91,15 +91,20 @@ export default function Button({
       ) : (
         <>
           {icon}
-          <Text
-            style={[
-              Typography.button,
-              { color: getTextColor(), marginLeft: icon ? 8 : 0 },
-              textStyle,
-            ]}
-          >
-            {title}
-          </Text>
+          {title.length > 0 && (
+            <Text
+              style={[
+                Typography.button,
+                { color: getTextColor(), marginLeft: icon ? 8 : 0 },
+                textStyle,
+              ]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
+            >
+              {title}
+            </Text>
+          )}
         </>
       )}
     </Pressable>

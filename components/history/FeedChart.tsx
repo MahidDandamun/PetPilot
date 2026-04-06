@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, StyleSheet, Text, useColorScheme } from 'react-native';
+import { View, StyleSheet, Text } from 'react-native';
+import { useColorScheme } from '@/components/useColorScheme';
 import { BarChart } from 'react-native-gifted-charts';
 import Colors from '@/constants/Colors';
 import { Typography } from '@/constants/Typography';
