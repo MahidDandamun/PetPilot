@@ -94,7 +94,6 @@ The project utilizes **Zustand** across cleanly separated domain stores (`useDev
 
 ## 📸 Showcase
 
-> *(Tip for Portfolio: Embed your iOS/Android screen recording GIFs here showing the timeline animations, BLE connection modal, and the custom Toast error handling!)*
 
 <div align="center">
   <img src="https://via.placeholder.com/250x500/F3F4F6/2D3142?text=App+GIF+1" width="30%" />
@@ -105,5 +104,5 @@ The project utilizes **Zustand** across cleanly separated domain stores (`useDev
 ---
 
 ## 📄 License & Contact
-Created by **Norline Dandamun** as a showcase of Advanced Mobile + IoT Engineering.
+Created by **Mahid Dandamun** as a showcase of Advanced Mobile + IoT Engineering.
 Feel free to browse the source code to explore the Zustand/SQLite/BLE patterns implemented!

@@ -13,8 +13,10 @@ import { useDeviceStore } from '@/stores/useDeviceStore';
 import { useToastStore } from '@/stores/useToastStore';
 import { bleService } from '@/services/ble';
 import { insertFeedRecord } from '@/services/database/feedQueries';
+import { IS_DEMO_MODE } from '@/constants/AppConfig';
 
-import { PawPrint } from 'lucide-react-native';
+import { PawPrint, Zap } from 'lucide-react-native';
+
 
 const MOCK_PETS: Pet[] = [
   { id: '1', name: 'Luna', photo: { uri: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=200' }, colors: ['#A78BFA', '#D8B4FE'] },
@@ -137,10 +139,20 @@ export default function DashboardScreen() {
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
           <View style={styles.brandRow}>
-            <PawPrint size={24} color={theme.primary} />
-            <Text style={[styles.brandName, { color: theme.primary }]}>PetPilot</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <PawPrint size={24} color={theme.primary} />
+              <Text style={[styles.brandName, { color: theme.primary }]}>PetPilot</Text>
+            </View>
+            
+            {IS_DEMO_MODE && (
+              <View style={[styles.demoBadge, { backgroundColor: theme.primary + '15', borderColor: theme.primary + '30' }]}>
+                <Zap size={10} color={theme.primary} fill={theme.primary} />
+                <Text style={[styles.demoText, { color: theme.primary }]}>DEMO</Text>
+              </View>
+            )}
           </View>
           <Text style={[styles.greeting, { color: theme.mutedForeground }]}>{getGreeting()}</Text>
+
         </View>
 
         <PetStoryBar 
@@ -181,7 +193,7 @@ const styles = StyleSheet.create({
   brandRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'space-between',
     marginBottom: 2,
   },
   brandName: {
@@ -189,6 +201,21 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 0.5,
   },
+  demoBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 99,
+    borderWidth: 1,
+  },
+  demoText: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1,
+  },
+
   greeting: {
     ...Typography.bodySmall,
   },
