@@ -22,7 +22,7 @@ Built entirely as a secure, **local-first** application, PetPilot guarantees tha
 
 ## ✨ Key Features
 
-- **📶 Direct BLE Communication:** Connects, calibrates, and sends commands directly to ESP32 hardware using `react-native-ble-plx`.
+- **📶 Direct BLE Communication:** Connects, calibrates, and sends commands to ESP32 hardware via a Mock BLE adapter (`MockBleService`) with no native dependency.
 - **💾 Local-First Architecture:** Utlizes `expo-sqlite` for lighting-fast, offline data persistence.
 - **⏰ Smart Scheduling:** Create, edit, and delete recurring feeding times with background local notification reminders.
 - **📊 History & Analytics:** View feeding logs on beautifully animated timelines and interactive charts using `react-native-gifted-charts`.
@@ -36,21 +36,25 @@ Built entirely as a secure, **local-first** application, PetPilot guarantees tha
 PetPilot is built to scale and be tested effortlessly.
 
 ### The "Mock Adapter" Pattern (Hardware-Agnostic UI Development)
-Developing mobile apps that rely on physical hardware is notoriously painful. PetPilot solves this by implementing an interface-driven architecture (`IBleService`). 
+
+Developing mobile apps that rely on physical hardware is notoriously painful. PetPilot solves this by implementing an interface-driven architecture (`IBleService`).
 
 By toggling a single boolean, the app swaps the real Bluetooth adapter for a **`MockBleService`**. This allows developers to:
+
 1. Build, test, and render the entire UI without the physical ESP32 feeder.
 2. Export the app as a **Web Simulation** (`npx expo export -p web`) so recruiters and teammates can click through the React Native app directly in the browser!
 
 ### State Management
+
 The project utilizes **Zustand** across cleanly separated domain stores (`useDeviceStore`, `useHistoryStore`, `useScheduleStore`). Complex asynchronous logic and SQLite interactions are abstracted away into dedicated Service layers, keeping the UI components thin, declarative, and highly performant.
 
 ### Tech Stack Details:
+
 - **Framework:** React Native + Expo SDK 55
 - **Routing:** Expo Router (File-based navigation)
 - **State Management:** Zustand
 - **Database:** `expo-sqlite`
-- **Connectivity:** `react-native-ble-plx`
+- **Connectivity:** Mock BLE adapter (`MockBleService`) — no native BLE package dependency
 - **Animations:** `react-native-reanimated`
 - **Icons:** `lucide-react-native`
 
@@ -59,41 +63,44 @@ The project utilizes **Zustand** across cleanly separated domain stores (`useDev
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - Node.js (v18+)
 - Expo CLI
 - iOS Simulator or Android Studio (for native BLE testing)
-- *Optional:* Physical ESP32 flashed with PetPilot firmware.
+- _Optional:_ Physical ESP32 flashed with PetPilot firmware.
 
 ### Installation
 
 1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/yourusername/PetPilot.git
-   cd PetPilot
-   ```
+
+    ```bash
+    git clone https://github.com/yourusername/PetPilot.git
+    cd PetPilot
+    ```
 
 2. **Install dependencies:**
-   *(Note: Always use `npx expo install` to ensure package compatibility with the Expo SDK)*
-   ```bash
-   npx expo install
-   ```
+   _(Note: Always use `npx expo install` to ensure package compatibility with the Expo SDK)_
+
+    ```bash
+    npx expo install
+    ```
 
 3. **Run the Application (Mock Mode / Web):**
    To view the UI simulation in your browser without hardware:
-   ```bash
-   npx expo start --web
-   ```
+
+    ```bash
+    npx expo start --web
+    ```
 
 4. **Run the Application (Native Mobile):**
-   ```bash
-   npx expo start
-   ```
-   *Press `i` for iOS Simulator or `a` for Android Emulator.*
+    ```bash
+    npx expo start
+    ```
+    _Press `i` for iOS Simulator or `a` for Android Emulator._
 
 ---
 
 ## 📸 Showcase
-
 
 <div align="center">
   <img src="https://via.placeholder.com/250x500/F3F4F6/2D3142?text=App+GIF+1" width="30%" />
@@ -104,5 +111,6 @@ The project utilizes **Zustand** across cleanly separated domain stores (`useDev
 ---
 
 ## 📄 License & Contact
+
 Created by **Mahid Dandamun** as a showcase of Advanced Mobile + IoT Engineering.
 Feel free to browse the source code to explore the Zustand/SQLite/BLE patterns implemented!

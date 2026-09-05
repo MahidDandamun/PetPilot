@@ -8,18 +8,18 @@
 
 ## Tech Stack
 
-| Layer | Technology | Version |
-|-------|-----------|---------|
-| Framework | React Native + Expo | SDK 55 |
-| Language | TypeScript (strict) | 5.9 |
-| Navigation | Expo Router (file-based) | 55.x |
-| State Management | Zustand | 5.x |
-| Database | expo-sqlite (local-first) | 55.x |
-| BLE | react-native-ble-plx | 3.5 |
-| Charts | react-native-gifted-charts | 1.4 |
-| Icons | lucide-react-native | 0.577 |
-| Fonts | @expo-google-fonts/poppins | 0.4 |
-| Animations | react-native-reanimated | 4.2 |
+| Layer            | Technology                                  | Version |
+| ---------------- | ------------------------------------------- | ------- |
+| Framework        | React Native + Expo                         | SDK 55  |
+| Language         | TypeScript (strict)                         | 5.9     |
+| Navigation       | Expo Router (file-based)                    | 55.x    |
+| State Management | Zustand                                     | 5.x     |
+| Database         | expo-sqlite (local-first)                   | 55.x    |
+| BLE              | MockBleService (mock, no native dependency) | -       |
+| Charts           | react-native-gifted-charts                  | 1.4     |
+| Icons            | lucide-react-native                         | 0.577   |
+| Fonts            | @expo-google-fonts/poppins                  | 0.4     |
+| Animations       | react-native-reanimated                     | 4.2     |
 
 ---
 
@@ -88,8 +88,7 @@ PetPilot/
 │
 ├── services/
 │   ├── ble/
-│   │   ├── index.ts                    # Exports active IBleService (handles MOCK toggle)
-│   │   ├── BleService.ts              # Real BLE service — scan, connect, send commands
+│   │   ├── index.ts                    # Exports active IBleService (mock only)
 │   │   ├── MockBleService.ts          # Mock BLE for testing without hardware
 │   │   └── types.ts                    # BLE types: PetPilotDevice, DeviceStatus, ConnectionState
 │   └── database/
@@ -124,13 +123,24 @@ PetPilot/
 ## Key Interfaces
 
 ### BLE Types (`services/ble/types.ts`)
+
 ```typescript
-interface PetPilotDevice { id: string; name: string; rssi: number }
-interface DeviceStatus { batteryLevel: number; foodLevel: number; isFeeding: boolean; lastFeedTime: number }
-type ConnectionState = 'disconnected' | 'connecting' | 'connected' | 'error'
+interface PetPilotDevice {
+	id: string;
+	name: string;
+	rssi: number;
+}
+interface DeviceStatus {
+	batteryLevel: number;
+	foodLevel: number;
+	isFeeding: boolean;
+	lastFeedTime: number;
+}
+type ConnectionState = "disconnected" | "connecting" | "connected" | "error";
 ```
 
 ### Database (`services/database/`)
+
 ```
 Table: feeds
   id          TEXT PRIMARY KEY
@@ -141,6 +151,7 @@ Schema version: 1
 ```
 
 ### Zustand Stores
+
 - **useDeviceStore** — `isScanning`, `connectedDevice`, `availableDevices`, `connectionStatus`, `deviceStatus`, `error` + setters
 - **useHistoryStore** — `feedLogs`, `stats`, `isLoading`, `error` + `fetchHistory()`, `fetchStats(days)`
 - **useScheduleStore** — CRUD operations and limits config for schedules, auto syncs to BLE
@@ -150,12 +161,13 @@ Schema version: 1
 ## Data Flow
 
 ESP32 ←→ active BleService ←→ useBLE hook ←→ useDeviceStore
-                                           ←→ Dashboard Screen
-                                           ←→ Device Connect Screen
-                                           ←→ Calibrate Screen
-                                           ←→ useScheduleStore
-      
+←→ Dashboard Screen
+←→ Device Connect Screen
+←→ Calibrate Screen
+←→ useScheduleStore
+
 SQLite DB ←→ {feedQueries, scheduleQueries} ←→ Store Hooks (History/Schedule) ←→ Screens
+
 ```
 
 ---
@@ -163,23 +175,23 @@ SQLite DB ←→ {feedQueries, scheduleQueries} ←→ Store Hooks (History/Sche
 ## Current Status (Phase 5)
 ...
 ### ✅ Completed
-- Project skeleton and folder structure (Phase 0) 
-- Tab navigation with custom BottomNavBar (Phase 1) 
-- Theming system with light/dark support (Phase 1) 
-- SQLite setup with migrations (Phase 1) 
-- Dashboard screen with pet status, stats grid, story bar (Phase 1) 
-- BLE service with scan, connect, mock adapter (Phase 2) 
-- Device connect screen with scanning UI (Phase 2) 
-- Feed history queries and store (Phase 3) 
-- History screen with timeline + chart toggle (Phase 3) 
-- Polish chart visualization (gifted-charts integration) (Phase 3) 
-- DB Migrations for Schedules & Config table (Phase 4) 
-- Added `useScheduleStore.ts` & Schedule CRUD functions (Phase 4) 
-- UI components `ScheduleItem`, `Switch`, `ScheduleFormModal`, `DeviceConfigCard` (Phase 4) 
-- Calibrate screen (`tare`, `calibrate`) via BLE commands (Phase 4) 
-- Haptics added to key schedule interactions (Phase 4) 
-- `services/ble/index.ts` exported active service for iOS vs Android testing (Phase 4) 
-- Full TS and Lint checks pass on all apps & components 
+- Project skeleton and folder structure (Phase 0)
+- Tab navigation with custom BottomNavBar (Phase 1)
+- Theming system with light/dark support (Phase 1)
+- SQLite setup with migrations (Phase 1)
+- Dashboard screen with pet status, stats grid, story bar (Phase 1)
+- BLE service with scan, connect, mock adapter (Phase 2)
+- Device connect screen with scanning UI (Phase 2)
+- Feed history queries and store (Phase 3)
+- History screen with timeline + chart toggle (Phase 3)
+- Polish chart visualization (gifted-charts integration) (Phase 3)
+- DB Migrations for Schedules & Config table (Phase 4)
+- Added `useScheduleStore.ts` & Schedule CRUD functions (Phase 4)
+- UI components `ScheduleItem`, `Switch`, `ScheduleFormModal`, `DeviceConfigCard` (Phase 4)
+- Calibrate screen (`tare`, `calibrate`) via BLE commands (Phase 4)
+- Haptics added to key schedule interactions (Phase 4)
+- `services/ble/index.ts` exported active service for iOS vs Android testing (Phase 4)
+- Full TS and Lint checks pass on all apps & components
 
 - Added `expo-notifications` setup and daily feed scheduled alerts (Phase 5)
 - Reanimated layout animations and micro-interactions added directly to UI components (Phase 5)
@@ -207,3 +219,4 @@ SQLite DB ←→ {feedQueries, scheduleQueries} ←→ Store Hooks (History/Sche
 | BLE | Check connection state before commands |
 | Commits | `feat(phase-N): <description>` |
 | Branch | `phase/N-description` |
+```

@@ -9,13 +9,13 @@ This project is a React Native + Expo mobile application designed to control and
 - **Name:** PetPilot (Pet Feeder Companion)
 - **Current Phase:** 5 (Polish)
 - **Primary Tech Stack:**
-  - **Framework:** React Native + Expo SDK 55
-  - **Language:** TypeScript (Strict)
-  - **Navigation:** Expo Router (File-based)
-  - **State Management:** Zustand
-  - **Storage:** `expo-sqlite` (Local-first, no cloud yet)
-  - **Connectivity:** `react-native-ble-plx` (BLE for ESP32)
-  - **UI/UX:** Custom components, `lucide-react-native`, `react-native-reanimated`, `react-native-gifted-charts`
+    - **Framework:** React Native + Expo SDK 55
+    - **Language:** TypeScript (Strict)
+    - **Navigation:** Expo Router (File-based)
+    - **State Management:** Zustand
+    - **Storage:** `expo-sqlite` (Local-first, no cloud yet)
+    - **Connectivity:** Mock BLE adapter (`MockBleService`) (BLE for ESP32 emulation)
+    - **UI/UX:** Custom components, `lucide-react-native`, `react-native-reanimated`, `react-native-gifted-charts`
 
 ---
 
@@ -58,6 +58,7 @@ npm run lint
 ## 🛠️ Development Conventions
 
 ### General Rules
+
 - **Imports:** Always use the `@/` alias for internal imports.
 - **Exports:** Default exports for screens and components; named exports for everything else.
 - **Styles:** Use `StyleSheet.create`; no inline styles.
@@ -66,12 +67,14 @@ npm run lint
 - **Accessibility:** Add `accessibilityLabel` to all interactive elements.
 
 ### Domain-Specific Patterns
+
 - **SQLite:** All SQL logic stays in `services/database/`. Use numbered migrations for schema changes.
 - **BLE:** Check connection state before commands. Use mock adapters (`MockBleService.ts`) for testing.
 - **State:** Stores (Zustand) hold state and simple actions. Complex side effects belong in hooks.
 - **Navigation:** Screens should be thin, delegating logic to hooks and stores.
 
 ### Feature Development Flow
+
 1. Define types in `types/`.
 2. Add DB migration if needed in `services/database/`.
 3. Create/extend Zustand store in `stores/`.
@@ -93,6 +96,7 @@ npm run lint
 ## 🤖 Agent Instructions (Priority)
 
 When working on this project, prioritize the rules in `_agent/rules/rules.md`. These include:
+
 - Use `npx expo install` for packages to ensure version compatibility.
 - Never use `window` or `document`.
 - Branching strategy: `phase/N-<description>` merged to `main` only upon phase completion.
